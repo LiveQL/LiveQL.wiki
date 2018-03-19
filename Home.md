@@ -24,7 +24,7 @@ query @live{
     text
   }
 ```
-This will query will hit your GraphQL endpoint and run through the `liveql.process` middleware. This middleware looks for the `query` keyword and the `@live` directive, indicating that the client wishes to subscribe to the data in this request. The query is hashed with any variables that may have been sent with the request and stored in a subscribers object within LiveQL. The hash is used to subscribe the client to data as it is resolved. 
+This will query will hit your GraphQL endpoint and run through the `liveql.process` middleware. This middleware looks for the `query` keyword and the `@live` directive, indicating that the client wishes to subscribe to the data in this request. The query is hashed with any variables that may have been sent with the request and stored in a subscribers object within LiveQL. The hash is used to subscribe the client to data as it is resolved. It is sent back to the client as part of the GraphQL response. 
 
 The next LiveQL function that gets involved is `liveql.server`. This function creates a GraphQL server and sets context for the directive resolvers. It takes the same parameters as `graphqlExpress` from Apollo tools. 
 
@@ -88,4 +88,8 @@ Here's how a single topic might look in the reactive data layer.
 
 The `uid` is the unique identifier for that object. In this version of LiveQL, that identifier needs to be unique across all object types (e.g. a `Topic` and `Comment` cannot both have an id of 1).
 
-The data is nested within the `uid`. Each ellipse represents the name of the field being resolved, and the value is an object that stores the data the field resolver returned and a list of the queries subscribed to that data. 
+The data is nested within the `uid`. Each ellipse represents the name of the field being resolved, and the value is an object that stores the data the field resolver returned and a list of the queries subscribed to that data.
+
+After the entire query is resolved, the LiveQL formatResponse function will fire. This function looks at the notification queue and reruns any subscribed queries. The result is broadcast to the handle, which each client subscribed to the query will be listening to. 
+
+In our example, we haven't mutated any data, so this function simply returns the result of the query with the handle.  
