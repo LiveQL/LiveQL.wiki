@@ -76,4 +76,4 @@ const typeDefs = `
   }
 `;
 ```
-In our example query above, the resolution begins with the root level query resolver `Topics`. That resolver returns an array of `Topic` types. Each `Topic` type needs to resolve an `id`, `author`, and `text`. 
+In our example query above, the resolution begins with the root level query resolver `Topics`. That resolver returns an array of `Topic` types. Each `Topic` type needs to resolve an `id`, `author`, and `text`. The `id` field is especially important for LiveQL because we use that as a unique identifer for that specific `Topic`. Any time you query or mutate a specific object type in GraphQL you need to give us a unique identifier for that field. 
