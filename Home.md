@@ -93,3 +93,17 @@ The data is nested within the `uid`. Each ellipse represents the name of the fie
 After the entire query is resolved, the LiveQL formatResponse function will fire. This function looks at the notification queue and reruns any subscribed queries. The result is broadcast to the handle, which each client subscribed to the query will be listening to. 
 
 In our example, we haven't mutated any data, so this function simply returns the result of the query with the handle.  
+
+Let's make a mutation. 
+```graphql
+mutation {
+  createComment(topic: "1", text: "testing1", author: "me") {
+    id
+    text
+    author
+    topic {
+      id
+    }
+  }
+}
+```
