@@ -34,6 +34,7 @@ In order to make this work in this version of LiveQL, you must define a directiv
 
 That `@live` directive should be marked next to any of the queries you'd like to be live and any of the fields that will resolve to data that a client would want to subscribe to. You also need to mark mutations that could possibly change live data with the `@live` directive as well. 
 
+Here's an example of a schema written on the server. 
 ```javascript
 // Type definitions.
 const typeDefs = `
