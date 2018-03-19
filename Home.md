@@ -82,3 +82,7 @@ As the resolution process continues for this query, the resolved data is added t
 
 Here's how a single topic might look in the reactive data layer.
 ![RDL Diagram](https://i.imgur.com/o7aHfoc.png)
+
+The `uid` is the unique identifier for that object. In this version of LiveQL, that identifier needs to be unique across all object types (e.g. a `Topic` and `Comment` cannot both have an id of 1).
+
+The data is nested within the `uid`. Each ellipse represents the name of the field being resolved, and the value is an object that stores the data the field resolver returned and a list of the queries subscribed to that data. 
