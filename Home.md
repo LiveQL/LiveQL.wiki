@@ -74,3 +74,4 @@ const typeDefs = `
   }
 `;
 ```
+In our example above, the resolution will begin with the root level query resolver `Topics`.
