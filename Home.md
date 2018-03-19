@@ -28,3 +28,4 @@ Example using Express.
 app.use('/graphql', liveql.process, liveql.server({ schema }));
 app.get('/graphiql', graphiqlExpress({ endpointURL: '/graphql' }));
 ```
+Now the resolvers begin to fire. Check out this [link](http://graphql.org/learn/execution/) if you're not familar with the GraphQL resolution process.
