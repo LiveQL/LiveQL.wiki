@@ -26,7 +26,7 @@ query @live{
 ```
 This will query will hit your GraphQL endpoint and run through the `liveql.process` middleware. This middleware looks for the `query` keyword and the `@live` directive, indicating that the client wishes to subscribe to the data in this request. The query is hashed with any variables that may have been sent with the request and stored in a subscribers object within LiveQL. The hash is used to subscribe the client to data as it is resolved. It is sent back to the client as part of the GraphQL response. 
 
-The `liveql.server` function fires next. This function creates a GraphQL server and sets the context for the directive resolvers. It takes the same parameters as `[graphqlExpress](https://github.com/apollographql/apollo-server)` from Apollo tools. 
+The `liveql.server` function fires next. This function creates a GraphQL server and sets the context for the directive resolvers. It takes the same parameters as [graphqlExpress](https://github.com/apollographql/apollo-server) from Apollo tools. 
 
 Example using Express.
 ```javascript
