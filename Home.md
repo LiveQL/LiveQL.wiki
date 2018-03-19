@@ -29,3 +29,42 @@ app.use('/graphql', liveql.process, liveql.server({ schema }));
 app.get('/graphiql', graphiqlExpress({ endpointURL: '/graphql' }));
 ```
 Now the resolvers begin to fire. Check out this [link](http://graphql.org/learn/execution/) if you're not familar with the GraphQL resolution process.
+```javascript
+// Type definitions.
+const typeDefs = `
+  # Define "live" directive in the schema.
+  directive @live on FIELD_DEFINITION
+
+  # Queries that can be live should be marked with "@live" on the schema.
+  type Query {
+    Topics: [Topic] @live
+    Topic(id: ID!): Topic @live
+    Comments: [Comment]
+    Comment(id: ID!): Comment
+  }
+
+  # Mutations that can change data in a live query should be marked with "@live".
+  type Mutation {
+    updateTopic(id: ID!, text: String!): Topic @live
+    createComment(topic: ID!, text: String!, author: String!): Comment @live
+    updateComment(id: ID! text: String!): Comment @live
+    deleteComment(id: ID!): Comment @live
+  }
+
+  # Fields that can be live should be marked with @live in the schema.
+  type Topic {
+    id: ID! @live
+    author: String! @live
+    text: String! @live
+    comments: [Comment] @live
+  }
+  
+  # A dependency needs to have a reference to its parent. 
+  type Comment {
+    id: ID! @live
+    author: String! @live
+    text: String! @live
+    topic: Topic  @live
+  }
+`;
+```
