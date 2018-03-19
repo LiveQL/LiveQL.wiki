@@ -107,6 +107,8 @@ mutation {
   }
 }
 ```
-We marked this mutation with the `@live` directive in the schema, so this mutation might mutate data that is subscribed to. This particular mutation creates a new GraphQL object that is a child of another object. In this case, the `Comment` is a child of a `Topic`. Because the `Topic` type depends on the `Comment`, you need to return a reference to the `uid` of the `Topic`.
+We marked this mutation with the `@live` directive in the schema, so this mutation might mutate data that has subscribers. This particular mutation creates a new GraphQL object that is a child of another object. In this case, the `Comment` is a child of a `Topic`. Because the `Topic` type depends on the `Comment`, you need to return a reference to the `uid` of the `Topic`.
 
-When LiveQL sees a reference to another object, it adds all the queries subscribed to that particular object to the notification queue.  
+When LiveQL sees a reference to another object, it adds all the queries subscribed to that particular object to the notification queue. 
+
+In general, when mutating data with LiveQL, you must return the `uid` and all the fields that were updated with the mutation. If the mutation affects the reference between objects, the `uid` of those references should be returned as well.
