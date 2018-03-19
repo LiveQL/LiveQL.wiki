@@ -8,3 +8,4 @@ The page contains all the documentation for the functions needed on the Express 
 >* `uid` {String}: The identifer that is returned with live objects (ex: 'id'). Default is 'id'.
 >* `directive` {String}: The live directive identifier (ex: 'live'). Default is 'live'. 
 
+### **server**
