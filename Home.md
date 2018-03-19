@@ -112,3 +112,5 @@ We marked this mutation with the `@live` directive in the schema, so this mutati
 When LiveQL sees a reference to another object, it adds all the queries subscribed to that particular object to the notification queue. 
 
 In general, when mutating data with LiveQL, you must return the `uid` and all the fields that were updated with the mutation. If the mutation affects the reference between objects, the `uid` of those references should be returned as well.
+
+In our example above, we're creating a `Comment` for a `Topic` with a `uid` of 1. As LiveQL runs throught the resoltion of this mutation, it will notice the reference to the `Topic` and add all queries subscribed to that object to the notification queue. 
