@@ -29,6 +29,11 @@ app.use('/graphql', liveql.process, liveql.server({ schema }));
 app.get('/graphiql', graphiqlExpress({ endpointURL: '/graphql' }));
 ```
 Now the resolvers begin to fire. Check out this [link](http://graphql.org/learn/execution/) if you're not familar with the GraphQL resolution process.
+
+In order to make this work in this version of LiveQL, you must define a directive `@live` (it can be named something else, see `liveql.config` docs) on FIELD_DEFINITION. We're looking into revamping this in a future release. 
+
+That `@live` directive should be marked next to any of the queries you'd like to be live and any of the fields that will resolve to data that a client would want to subscribe to. You also need to mark mutations that could possibly change live data with the `@live` directive as well. 
+
 ```javascript
 // Type definitions.
 const typeDefs = `
