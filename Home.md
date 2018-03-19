@@ -5,6 +5,8 @@ It works via data subscriptions. A client subscribes to data with a GraphQL dire
 
 Live queries are difficult to implement because GraphQL does not enforce any rules on the resolution process of a query or mutation. We've added a few rules on top of GraphQL that will be necessary to use LiveQL. More on that on the _rules_ page.
 
+## **Functions**
+> Add links to functions here.
 ## **Example**
 Let's run through an example with LiveQL.
 
@@ -74,4 +76,4 @@ const typeDefs = `
   }
 `;
 ```
-In our example above, the resolution will begin with the root level query resolver `Topics`.
+In our example query above, the resolution begins with the root level query resolver `Topics`. That resolver returns an array of `Topic` types. Each `Topic` type needs to resolve an `id`, `author`, and `text`. 
