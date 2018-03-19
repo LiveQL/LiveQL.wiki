@@ -21,3 +21,10 @@ query @live{
 ```
 This will query will hit your GraphQL endpoint and run through the `liveql.process` middleware. This middleware looks for the `query` keyword and the `@live` directive, indicating that the client wishes to subscribe to the data in this request. The query is hashed with any variables that may have been sent with the request and stored in a subscribers object within LiveQL. The hash is used to subscribe the client to data as it is resolved. 
 
+The handle is stored in a place that will eventually be accessible to the directive resolvers. The next LiveQL function that gets involved is `liveql.server`. 
+
+Example using Express.
+```javascript
+app.use('/graphql', liveql.process, liveql.server({ schema }));
+app.get('/graphiql', graphiqlExpress({ endpointURL: '/graphql' }));
+```
