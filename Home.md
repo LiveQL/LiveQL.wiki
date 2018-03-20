@@ -1,7 +1,7 @@
 # **LiveQL** 
 LiveQL is an experimental library for implementing live queries in GraphQL.
 
-It works via data subscriptions. A client subscribes to data with a GraphQL directive and is notified as soon as that data is mutated. This works by assigning a unique handle to a particular query, caching the data resolved from that query in a reactive data layer, and pushing updates as data is mutated over a WebSocket connection. 
+It works via data subscriptions. When a live query hits the GraphQL server a unique handle is assigned and the data resolved from that query is cached in a reactive data layer. As that data mutates, updates are sent to its subscribers via a WebSocket connection. 
 
 Live queries are difficult to implement because GraphQL does not enforce any rules on the resolution process of a query or mutation. We've added a few rules on top of GraphQL that will be necessary to use LiveQL. More on that on the _rules_ page.
 
@@ -13,7 +13,7 @@ Live queries are difficult to implement because GraphQL does not enforce any rul
 ## **Example**
 Let's run through an example with LiveQL.
 
-Let's say that you're running a reddit-like internet forum site. Users can post topics on the site and comment on topics that other users have posted. They can even comment on comments. They can also like and unlike topics and comments. 
+Let's say that you're running a reddit-like internet forum. Users can post topics on the site and comment on topics that other users have posted. They can also like and unlike topics and comments. 
 
 You might send a query that looks like this to fetch a list of topics when a user logs in. 
 ```graphql
@@ -24,7 +24,7 @@ query @live{
     text
   }
 ```
-This will query will hit your GraphQL endpoint and run through the `liveql.process` middleware. This middleware looks for the `query` keyword and the `@live` directive, indicating that the client wishes to subscribe to the data in this request. The query is hashed with any variables that may have been sent with the request and stored in a subscribers object within LiveQL. The hash is used to subscribe the client to data as it is resolved. It is sent back to the client as part of the GraphQL response. 
+This query will hit your GraphQL endpoint and run through the `liveql.process` middleware. This middleware looks for the `query` keyword and the `@live` directive, indicating that the client wishes to subscribe to the data in this request. The query is hashed with any variables that may have been sent with the request and stored in a subscribers object within LiveQL. The hash is used to subscribe the client to data as it is resolved. It is sent back to the client as part of the initial GraphQL response. 
 
 The `liveql.server` function fires next. This function creates a GraphQL server and sets the context for the directive resolvers. It takes the same parameters as [graphqlExpress](https://github.com/apollographql/apollo-server) from Apollo tools. 
 
@@ -35,7 +35,7 @@ app.get('/graphiql', graphiqlExpress({ endpointURL: '/graphql' }));
 ```
 Now the resolvers begin to fire. Check out this [link](http://graphql.org/learn/execution/) if you're not familar with the GraphQL resolution process.
 
-In order to make this work in this version of LiveQL, you must define a directive `@live` (it can be named something else, see `liveql.config` docs) on FIELD_DEFINITION. We're looking into revamping this in a future release. 
+In order to make this work in this version of LiveQL, you must define a directive `@live` (it can be named something else, see `liveql.config` docs) on FIELD_DEFINITION in the schema. We're looking into revamping this in a future release. 
 
 That `@live` directive should be marked next to any of the queries you'd like to be live and any of the fields that will resolve to data that a client would want to subscribe to. You also need to mark mutations that could possibly change live data with the `@live` directive as well. 
 
@@ -88,9 +88,9 @@ Here's how a single topic might look in the reactive data layer.
 
 The `uid` is the unique identifier for that object. In this version of LiveQL, that identifier needs to be unique across all object types (e.g. a `Topic` and `Comment` cannot both have an id of 1).
 
-The data is nested within the `uid`. Each ellipse represents the name of the field being resolved, and the value is an object that stores the data the field resolver returned and a list of the queries subscribed to that data.
+The data is nested under the `uid` property. Each ellipse represents the name of the field being resolved, and the value is an object that stores the data returned from the resolver and a list of the queries subscribed to that data.
 
-After the entire query is resolved, the LiveQL formatResponse function will fire. This function looks at the notification queue and reruns any subscribed queries. The result is broadcast to the handle, which each client subscribed to the query will be listening to. 
+After the entire query is resolved, the LiveQL formatResponse function will fire. This function looks at the notification queue and reruns any subscribed queries. The results of those queries are broadcasted to there handles, which each client subscribed to a query will be listening to. 
 
 In our example, we haven't mutated any data, so this function simply returns the result of the query with the handle.  
 
@@ -109,12 +109,12 @@ mutation {
 ```
 We marked this mutation with the `@live` directive in the schema, so this mutation might mutate data that has subscribers. This particular mutation creates a new GraphQL object that is a child of another object. In this case, the `Comment` is a child of a `Topic`. Because the `Topic` type depends on the `Comment`, you need to return a reference to the `uid` of the `Topic`.
 
-When LiveQL sees a reference to another object, it adds all the queries subscribed to that particular object to the notification queue. 
+When LiveQL sees a reference to another object, it adds all the queries subscribed to that particular object to the notification queue.
 
 In general, when mutating data with LiveQL, you must return the `uid` and all the fields that were updated with the mutation. If the mutation affects the reference between objects, the `uid` of those references should be returned as well.
 
 In our example above, we're creating a `Comment` for a `Topic` with a `uid` of 1. As LiveQL runs through the resolution of this mutation, it will notice the reference to the `Topic` and add all queries subscribed to that object to the notification queue. 
 
-After the entire mutation is resolved, the `liveql.socketNotify` function is run. That function will loop through the queue of subscribers and rerun the query of each broadcasting the result to the handle.
+After the entire mutation is resolved, the `liveql.socketNotify` function runs. That function will loop through the queue of subscribers, rerun the associated queries, and broadcast the results to the handles. 
 
-That's essentally how LiveQL works. 
+This is essence of GraphQL. The client subscribes to data in a live query, and as that data changes, the client is notified. The specific event that changes the data is unimportant, just the fact that the data changed.
