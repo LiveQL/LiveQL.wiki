@@ -23,5 +23,3 @@ LiveQL server can be configured with an options object with the following fields
 * **fieldResolver**: a custom default field resolver
 * **debug**: a boolean that will print additional debug logging if execution errors occur
 * **cacheControl**: when set to true, enable built-in support for Apollo Cache Control
-<br />
-_liveql.server({ schema, context, rootValue, formatError, validationRules, ... })_
