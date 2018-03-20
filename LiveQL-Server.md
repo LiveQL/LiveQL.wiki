@@ -9,3 +9,19 @@ The `config.set` method returns the LiveQL config object and takes two optional 
 * `directive` {String}: The live directive identifier (ex: 'live'). Default is 'live'. 
 
 ### **server**
+The `server` function wraps around Apollo server `graphqExpress` and takes all the same parameters. 
+LiveQL server can be configured with an options object with the following fields:
+***schema**: the GraphQLSchema to be used
+***context**: the context value passed to resolvers during GraphQL execution
+***rootValue**: the value passed to the first resolve function
+***formatError**: a function to apply to every error before sending the response to clients
+***validationRules**: additional GraphQL validation rules to be applied to client-specified queries
+***formatParams**: a function applied for each query in a batch to format parameters before execution
+***formatResponse**: a function applied to each response after execution
+***tracing**: when set to true, collect and expose trace data in the Apollo Tracing format
+***logFunction**: a function called for logging events such as execution times
+***fieldResolver**: a custom default field resolver
+***debug**: a boolean that will print additional debug logging if execution errors occur
+***cacheControl**: when set to true, enable built-in support for Apollo Cache Control
+<br />
+_liveql.server({ schema, context, rootValue, formatError, validationRules, ... })_
