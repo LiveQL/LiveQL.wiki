@@ -41,7 +41,7 @@ Now the resolvers begin to fire. Check out this [link](http://graphql.org/learn/
 
 In order to make this work in this version of LiveQL, you must define a directive `@live` (it can be named something else, see `liveql.config` docs) on FIELD_DEFINITION in the schema. We're looking into revamping this in a future release. 
 
-Any queries that can be live, as well as the fields that will resolve to data to which a client should be able to subscribe, must be tagged with the `@live` directive in the schema. Mutations that could change live data should be marked `@live` as well. This gives the backend engineer complete control over the data that a live query can access.
+Any queries that can be live, as well as the fields that will resolve data to which a client can subscribe, must be tagged with the `@live` directive in the schema. Mutations that could change live data should be marked `@live` as well. This gives the backend engineer complete control over the data that a live query can access.
 
 Here's an example of a schema written on the server. 
 ```javascript
