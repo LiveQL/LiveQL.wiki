@@ -6,10 +6,13 @@ It works via data subscriptions. When a live query hits the GraphQL server a uni
 Live queries are difficult to implement because GraphQL does not enforce any rules on the resolution process of a query or mutation. We've added a few rules on top of GraphQL that will be necessary to use LiveQL.
 
 ## **Functions**
-* **config** - Creates the LiveQL configuration object.
-* **server** - Creates the GraphQL server with the LiveQL configuration settings.
-* **process** - Processes incoming queries and creates handles for those marked with the live directive.
-* **liveResolver** - Directive resolution function that stores data, maintains subscribers, and diffs mutations.
+* **liveqlConfig** - Creates the LiveQL configuration object.
+* **liveqlServer** - Creates the GraphQL server with the LiveQL configuration settings.
+* **liveqlProcess** - Processes incoming queries and creates handles for those marked with the live directive.
+* **liveqlResolver** - Directive resolution function that stores data, maintains subscribers, and diffs mutations.
+* **liveqlSocket** - Stuff
+* **liveqlClient** - Stuff
+
 ## **Example**
 Let's run through an example with LiveQL.
 
