@@ -1,9 +1,10 @@
 # **LiveQL** 
-LiveQL is an experimental library for implementing live queries in GraphQL. A live query is a query whose data always reflects the current state. GraphQL supports an event-based subscription model.  A live query gets updates regardless of the event that changed them. 
+LiveQL is an experimental library for implementing live queries in GraphQL. A live query is an ongoing contract that always reflects the current state of server-side data. GraphQL natively supports an event-based subscription model for sending clients real-time updates. Live queries are different in that they subscribe directly to the data rather than to the events that change it.
 
-It works by subscribing to a live query on the client. When a live query hits the GraphQL server a unique handle is assigned to that query. and the data resolved from that query is cached in a reactive data cache. As that data mutates, updates are sent to its subscribers via a WebSocket connection. 
+A client initiates a live query by specifying the data to which it will subscribe. When a live query hits the GraphQL server, a unique handle is assigned to that query and the data resolved from that query is cached in a reactive data layer. As that data mutates, updates are sent to its subscribers via a WebSocket connection.
 
 Live queries are difficult to implement because GraphQL does not enforce any rules on the resolution process of a query or mutation. We've added a few rules on top of GraphQL that will be necessary to use LiveQL.
+
 
 ## **Functions**
 * **liveqlConfig** - Creates the LiveQL configuration object.
