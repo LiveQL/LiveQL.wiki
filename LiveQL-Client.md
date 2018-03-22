@@ -1,4 +1,3 @@
-The page contains all the documentation for the functions needed on the client. 
 ### **setup**
 Import the LiveQL client library.
 ````javascript
