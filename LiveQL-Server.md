@@ -23,3 +23,6 @@ LiveQL server can be configured with an options object with the following fields
 * **fieldResolver**: a custom default field resolver
 * **debug**: a boolean that will print additional debug logging if execution errors occur
 * **cacheControl**: when set to true, enable built-in support for Apollo Cache Control
+
+### **liveqlProcess**
+The `liveqlProcess` middleware runs before the `liveqlServer` function. It looks for the live directive in the query. If present, the query is hashed and that hash is used to subscribe the query to data during the resolution process. 
