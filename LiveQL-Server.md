@@ -1,4 +1,5 @@
-The page contains all the documentation for the functions needed on the Express server.
+The page contains the LiveQL server function documentation. Here's an example using Express.
+
 ```javascript
 const express = require('express');
 const bodyParser = require('body-parser');
