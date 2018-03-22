@@ -49,5 +49,11 @@ LiveQL server can be configured with an options object with the following fields
 * **debug**: a boolean that will print additional debug logging if execution errors occur
 * **cacheControl**: when set to true, enable built-in support for Apollo Cache Control
 
+### **liveqlSocket**
+The `liveqlSocket` function sets up the WebSocket server and stores a reference to the GraphQL schema. It takes two parameters:
+* `server`: The HTTP server object.
+* `schema`: The GraphQL schema object. 
+
 ### **liveqlProcess**
 The `liveqlProcess` middleware runs before the `liveqlServer` function. It looks for the live directive in the query. If present, the query is hashed and that hash is used to subscribe the query to data during the resolution process. 
+
