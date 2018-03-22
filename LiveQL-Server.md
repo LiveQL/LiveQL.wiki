@@ -1,4 +1,28 @@
 The page contains all the documentation for the functions needed on the Express server.
+```javascript
+const express = require('express');
+const bodyParser = require('body-parser');
+const { graphiqlExpress } = require('apollo-server-express');
+
+const { liveqlProcess, liveqlServer, liveqlSocket } = require('liveql');
+
+const schema = require('./schema');
+
+const app = express();
+
+// WebSocket server.
+const server = require('http').createServer(app);
+liveqlSocket(server, schema);
+
+app.use(bodyParser.json());
+
+// Call liveqlProcess before liveqlServer.
+app.use('/graphql', liveqlProcess, liveqlServer({ schema }));
+app.get('/graphiql', graphiqlExpress({ endpointURL: '/graphql' }));
+
+app.listen(5000);
+console.log('Listening on port 5000');
+```
 
 ### **liveqlConfig**
 The `liveqlConfig` object has two public methods: `set` and `get`.<br />
