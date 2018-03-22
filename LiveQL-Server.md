@@ -1,4 +1,4 @@
-The page contains the LiveQL server function documentation. Here's an example using Express.
+Here's an example using Express.
 
 ```javascript
 const express = require('express');
