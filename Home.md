@@ -85,7 +85,22 @@ The `uid` is the unique identifier for that object. In this version of LiveQL, t
 
 The data is nested under the `uid` property. Each ellipse represents the name of the field being resolved, and the value is an object that stores the data returned from the resolver and a list of the queries subscribed to that data.
 
-After the entire query is resolved, the LiveQL formatResponse function will fire. This function looks at the notification queue and reruns any subscribed queries. The results of those queries are broadcasted to their handles, which each client subscribed to a query will be listening to. 
+After the entire query is resolved, the LiveQL formatResponse function will fire. This function looks at the notification queue and reruns any subscribed queries. The results of those queries are broadcasted to their handles, which each client subscribed to a query will be listening to.
+
+Consider the following Live query:
+
+```graphql
+query @live{
+  Topic(id: "1") {
+    id
+    text
+    author
+    comments {
+        id
+        author
+        text
+  }
+}
 
 In our example, we haven't mutated any data, so this function simply returns the result of the query with the handle.  
 
