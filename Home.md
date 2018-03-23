@@ -85,24 +85,22 @@ The `uid` is the unique identifier for that object. In this version of LiveQL, t
 
 The data is nested under the `uid` property. Each ellipse represents the name of the field being resolved, and the value is an object that stores the data returned from the resolver and a list of the queries subscribed to that data.
 
-After the entire query is resolved, the LiveQL formatResponse function will fire. This function looks at the notification queue and reruns any subscribed queries. The results of those queries are broadcasted to there handles, which each client subscribed to a query will be listening to. 
+After the entire query is resolved, the LiveQL formatResponse function will fire. This function looks at the notification queue and reruns any subscribed queries. The results of those queries are broadcasted to their handles, which each client subscribed to a query will be listening to. 
 
 In our example, we haven't mutated any data, so this function simply returns the result of the query with the handle.  
 
-Let's make a mutation. 
+Let's make a mutation.
+
 ```graphql
 mutation {
-  createComment(topic: "1", text: "testing1", author: "me") {
+  updateComment(id: "7", text: "This is the new comment text!") {
     id
     text
     author
-    topic {
-      id
-    }
   }
 }
 ```
-We marked this mutation with the `@live` directive in the schema, so this mutation might mutate data that has subscribers. This particular mutation creates a new GraphQL object that is a child of another object. In this case, the `Comment` is a child of a `Topic`. Because the `Topic` type depends on the `Comment`, you need to return a reference to the `uid` of the `Topic`.
+We marked this mutation with the `@live` directive in the schema, so this mutation might mutate data that has subscribers. This particular mutation updates a GraphQL object that is a child of another object. In this case, the `Comment` is a child of a `Topic`. Because the `Topic` type depends on the `Comment`, you need to return a reference to the `uid` of the `Topic`.
 
 When LiveQL sees a reference to another object, it adds all the queries subscribed to that particular object to the notification queue.
 
