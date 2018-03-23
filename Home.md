@@ -103,9 +103,9 @@ query @live{
   }
 }
 ```
-In our example, we haven't mutated any data, so this function simply returns the result of the query with the handle.  
+In this example, we have subscribed to the id, text, author and comments fields for the Topic with id '1', as well as to the id, author and text of all its Comments. We'll say that one of these Comments has an id of '7'. We haven't mutated any data, so this function simply returns the result of the query with the handle.
 
-Let's make a mutation.
+Now let's make a mutation.
 
 ```graphql
 mutation {
@@ -116,13 +116,34 @@ mutation {
   }
 }
 ```
-We marked this mutation with the `@live` directive in the schema, so this mutation might mutate data that has subscribers. This particular mutation updates a GraphQL object that is a child of another object. In this case, the `Comment` is a child of a `Topic`. Because the `Topic` type depends on the `Comment`, you need to return a reference to the `uid` of the `Topic`.
+
+We marked this mutation with the `@live` directive in the schema, so this mutation might mutate data that has subscribers.
+Our live resolver would diff the text value of the updated Comment against the current value stored in the reactive data layer. Since it's different, the RDL would update and we would automatically rerun the live query we made earlier.
+
+LiveQL can't handle all mutations so easily. Specifically, additions pose a problem. Consider the following mutation:
+
+```graphql
+mutation {
+  createComment(topic: "1", text: "testing1", author: "me") {
+    id
+    text
+    author
+    topic {
+      id
+    }
+  }
+}
+```
+
+This particular mutation adds a GraphQL object as a new child of another object. In this case, the `Comment` is a child of a `Topic`. Because this comment didn't exist when we ran our live query earlier, that query isn't automatically subscribed to it like it was in the last example.
+
+Because the `Topic` type's comments field depends on the `Comment`, you need to request a reference to the `uid` and comments field of the `Topic` in your Mutation.
 
 When LiveQL sees a reference to another object, it adds all the queries subscribed to that particular object to the notification queue.
 
-In general, when mutating data with LiveQL, you must return the `uid` and all the fields that were updated with the mutation. If the mutation affects the reference between objects, the `uid` of those references should be returned as well.
+In general, when a mutation adds new data with LiveQL, you must return the `uid` and all the fields that were updated with the mutation in order to receive updates for that data. If the mutation affects the reference between objects, the `uid` of those references should be returned as well.
 
-In our example above, we're creating a `Comment` for a `Topic` with a `uid` of 1. As LiveQL runs through the resolution of this mutation, it will notice the reference to the `Topic` and add all queries subscribed to that object to the notification queue. 
+In our example above, we're creating a `Comment` for a `Topic` with a `uid` of '1'. As LiveQL runs through the resolution of this mutation, it will notice the reference to the `Topic` and add all queries subscribed to that object to the notification queue. 
 
 After the entire mutation is resolved, the `liveql.socketNotify` function runs. That function will loop through the queue of subscribers, rerun the associated queries, and broadcast the results to the handles. 
 
