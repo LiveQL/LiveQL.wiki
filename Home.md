@@ -118,7 +118,7 @@ mutation {
 ```
 
 We marked this mutation with the `@live` directive in the schema, so this mutation might mutate data that has subscribers.
-Our live resolver would diff the text value of the updated Comment against the current value stored in the reactive data layer. Since it's different, the RDL would update and we would automatically rerun the live query we made earlier.
+Our live resolver would diff the text value of the updated `Comment` against the current value stored in the reactive data layer. Since it's different, the RDL would update and we would automatically rerun the live query we made earlier.
 
 LiveQL can't handle all mutations so easily. Specifically, additions pose a problem. Consider the following mutation:
 
