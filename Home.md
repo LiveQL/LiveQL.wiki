@@ -96,12 +96,13 @@ query @live{
     text
     author
     comments {
-        id
-        author
-        text
+      id
+      author
+      text
+    }
   }
 }
-
+```
 In our example, we haven't mutated any data, so this function simply returns the result of the query with the handle.  
 
 Let's make a mutation.
