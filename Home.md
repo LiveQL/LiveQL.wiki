@@ -19,18 +19,18 @@ query @live{
     text
   }
 ```
-This query will hit your GraphQL endpoint and run through the `liveql.process` middleware. This middleware looks for the `query` keyword and the `@live` directive, indicating that the client wishes to subscribe to the data in this request. The query is hashed with any variables that may have been sent with the request and stored in a subscribers object within LiveQL. The hash is used to subscribe the client to data as it is resolved. It is sent back to the client as part of the initial GraphQL response. If another client were to make an identical query, it would hash to the same value and that client would also be notified through the same channel if any of the subscribed data was modified.
+This query will hit your GraphQL endpoint and run through the `liveqlProcess` middleware. This middleware looks for the `query` keyword and the `@live` directive, indicating that the client wishes to subscribe to the data in this request. The query is hashed with any variables that may have been sent with the request and stored in a subscribers object within LiveQL. The hash is used to subscribe the client to data as it is resolved. It is sent back to the client as part of the initial GraphQL response. If another client were to make an identical query, it would hash to the same value and that client would also be notified through the same channel if any of the subscribed data was modified.
 
-The `liveql.server` function fires next. This function creates a GraphQL server and sets the context for the directive resolvers. It takes the same parameters as [graphqlExpress](https://github.com/apollographql/apollo-server) from Apollo tools. 
+The `liveqlServer` function fires next. This function creates a GraphQL server and sets the context for the directive resolvers. It takes the same parameters as [graphqlExpress](https://github.com/apollographql/apollo-server) from Apollo tools. 
 
 Example using Express.
 ```javascript
-app.use('/graphql', liveql.process, liveql.server({ schema }));
+app.use('/graphql', liveqlProcess, liveqlServer({ schema }));
 app.get('/graphiql', graphiqlExpress({ endpointURL: '/graphql' }));
 ```
 Now the resolvers begin to fire. Check out this [link](http://graphql.org/learn/execution/) if you're not familar with the GraphQL resolution process.
 
-In order to make this work in this version of LiveQL, you must define a directive `@live` (it can be named something else, see `liveql.config` docs) on FIELD_DEFINITION in the schema. We're looking into revamping this in a future release. 
+In order to make this work in this version of LiveQL, you must define a directive `@live` (it can be named something else, see `liveqlConfig` docs) on FIELD_DEFINITION in the schema. We're looking into revamping this in a future release. 
 
 Any queries that can be live, as well as the fields that will resolve data to which a client can subscribe, must be tagged with the `@live` directive in the schema. If a parent field in a query is not marked `@live` in the schema but its children are, the live resolver will skip over the children and their data will not be added to the reactive data layer; there must be a complete chain of fields marked `@live` from the top-level query to any live field. Additionally, mutations that could change live data should be marked `@live` in the schema as well. Tagging the schema in this way gives the API engineer complete control over the data that a live query can access.
 
@@ -145,6 +145,6 @@ In general, when a mutation adds new data with LiveQL, you must return the `uid`
 
 In our example above, we're creating a `Comment` for a `Topic` with a `uid` of '1'. As LiveQL runs through the resolution of this mutation, it will notice the reference to the `Topic` and add all queries subscribed to that object to the notification queue. 
 
-After the entire mutation is resolved, the `liveql.socketNotify` function runs. That function will loop through the queue of subscribers, rerun the associated queries, and broadcast the results to the handles. 
+After the entire mutation is resolved, the `liveqlSocket` function runs. That function will loop through the queue of subscribers, rerun the associated queries, and broadcast the results to the handles. 
 
-This is essence of GraphQL. The client subscribes to data in a live query, and as that data changes, the client is notified. The specific event that changes the data is unimportant, just the fact that the data changed.
+This is the essence of GraphQL. The client subscribes to data in a live query, and as that data changes, the client is notified. The specific event that changes the data is unimportant, just the fact that the data changed.
